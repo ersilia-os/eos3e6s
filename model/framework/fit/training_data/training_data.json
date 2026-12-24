@@ -1,0 +1,35 @@
+{
+  "eos_id": "eos3e6s",
+  "slug": "chembl-decoys",
+  "task": "Sampling",
+  "subtask": "Similarity search",
+  "status": "pointers_only",
+  "caveat": "The decoys are ChEMBL 35 compounds chosen for low similarity to the query. They were not measured as inactive. When fewer than 100 also match the query's properties, the rest only meet the similarity limit.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chembl-35",
+      "status": "pointer",
+      "dataset_role": "search-library",
+      "dataset": "ChEMBL 35, all unique canonical SMILES of chembl_35_chemreps.txt",
+      "n_compounds": 2474437,
+      "reason_code": "in_checkpoints",
+      "reason": "The SMILES list (167 MB) and its search index (182 MB) are in model/checkpoints on eosvc, with a table of properties (273 MB) and one of scaffolds (259 MB). The source is a public ChEMBL release, so it is linked.",
+      "dataset_url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_35/",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "model/framework/fit/src/fpsim_indexing.py (on eosvc) reads chembl_35_chemreps.txt and keeps the unique SMILES; the last row of model/checkpoints/fpsim2_database_chembl_smiles.csv has index 2474436, counted from 0; the ChEMBL 35 release notes give 2,474,590 compounds with a structure; model/framework/code/similarity.py loads the four files",
+      "confidence": "high",
+      "note": "Nothing is trained. Ersilia built the index with FPSim2 (Morgan, radius 2, 1,024 bits). It has 2,474,421 fingerprints, 16 fewer than the SMILES list. For each query, the model keeps compounds with Tanimoto similarity below 0.25, similar properties and a different Murcko scaffold, and draws 100 at random."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
